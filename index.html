@@ -83,38 +83,74 @@
     #notes-body td { padding: 4px 6px; border: 1px solid rgba(71, 85, 105, 0.45); color: #cbd5e1; vertical-align: top; }
     #notes-body tr:nth-child(even) td { background: rgba(30, 41, 59, 0.45); }
     #notes-body .callout, #notes-body .note-box { background: rgba(30, 58, 138, 0.32); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 7px 9px; margin: 6px 0; color: #e0f2fe; }
+    #left-drawer.drawer-closed {
+      transform: translateX(-115%) !important;
+      pointer-events: none !important;
+    }
+    #mobile-bottom-bar { display: none; }
     @media (max-width: 768px) {
+      html, body, #map-stage { height: 100dvh !important; }
       header {
         top: 6px !important; left: 6px !important; right: 6px !important;
         padding: 6px 8px !important; gap: 6px !important;
       }
-      header h1 { font-size: 12px !important; }
-      header button { padding: 5px 7px !important; font-size: 10.5px !important; }
-      #btn-toggle-labels { display: none !important; }
+      header h1 { font-size: 12.5px !important; }
+      header button { padding: 5px 8px !important; font-size: 11px !important; }
+      #btn-toggle-labels, #btn-open-notes, #btn-open-quiz { display: none !important; }
       #left-drawer {
-        width: min(85vw, 300px) !important;
-        top: 56px !important; left: 6px !important; bottom: 8px !important;
-        z-index: 40 !important;
+        width: min(88vw, 320px) !important;
+        top: 54px !important; left: 6px !important; bottom: 70px !important;
+        z-index: 45 !important;
+      }
+      /* Always-visible Android Bottom Navigation Bar */
+      #mobile-bottom-bar {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        position: fixed;
+        bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+        left: 6px; right: 6px;
+        z-index: 40;
+        padding: 6px;
+        border-radius: 14px;
+        background: rgba(10, 18, 34, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72);
+      }
+      .mob-nav-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; padding: 6px 4px; border-radius: 10px;
+        font-size: 10.5px; font-weight: 700; color: #f1f5f9;
+        background: rgba(30, 41, 59, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        cursor: pointer;
+      }
+      .mob-nav-btn.mob-active {
+        background: rgba(14, 165, 233, 0.30);
+        border-color: rgba(56, 189, 248, 0.85);
+        color: #7dd3fc;
       }
       /* Mobile Bottom Sheets: top half always shows live 3D Maharashtra map! */
       #inspector-card, #quiz-card, #notes-card {
         top: auto !important;
-        bottom: 8px !important;
-        left: 8px !important;
-        right: 8px !important;
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 6px !important;
+        right: 6px !important;
         width: auto !important;
         max-width: none !important;
-        max-height: 52vh !important;
+        max-height: 48dvh !important;
         border-radius: 16px !important;
-        z-index: 35 !important;
+        z-index: 42 !important;
       }
-      #notes-card { max-height: 62vh !important; }
+      #notes-card { max-height: 58dvh !important; }
       #thematic-legend {
-        bottom: 120px !important; right: 8px !important; left: 8px !important;
+        bottom: 136px !important; right: 8px !important; left: 8px !important;
         max-width: none !important; font-size: 10px !important;
       }
       .map-label { font-size: 9px !important; padding: 1px 4px !important; }
-      #dpad-wrap { transform: scale(0.86); transform-origin: bottom right; bottom: 8px !important; right: 8px !important; }
+      #dpad-wrap { transform: scale(0.78); transform-origin: bottom right; bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; right: 6px !important; }
     }
   </style>
 </head>
@@ -126,8 +162,8 @@
     <!-- Top Header Bar -->
     <header class="glass-panel fixed top-3 left-3 right-3 z-30 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-2xl">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btn-toggle-sidebar" type="button" title="स्तर व शोध पॅनेल" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-sky-300 border border-slate-700 shrink-0">
-          <i data-lucide="layers" class="w-4 h-4"></i>
+        <button id="btn-toggle-sidebar" type="button" title="स्तर व शोध पॅनेल" class="px-2.5 py-2 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 text-sky-200 border border-sky-400/50 shrink-0 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i><span class="text-xs font-bold md:hidden">स्तर</span>
         </button>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-white truncate">३D महाराष्ट्र भूगोल नकाशा <span class="text-sky-400 font-semibold">(MPSC)</span></h1>
@@ -152,6 +188,10 @@
 
     <!-- Left Control Sidebar -->
     <aside id="left-drawer" class="glass-panel fixed top-[68px] bottom-3 left-3 z-20 w-80 rounded-xl flex flex-col overflow-hidden shadow-2xl transition-transform duration-200">
+      <div class="md:hidden flex items-center justify-between px-3 py-2 bg-slate-900/95 border-b border-slate-700/70">
+        <span class="text-xs font-bold text-sky-300">नकाशा स्तर व शोध (Toggles)</span>
+        <button id="btn-close-drawer-mobile" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold border border-slate-600">✕ बंद</button>
+      </div>
       <!-- Universal Search -->
       <div class="p-3 border-b border-slate-700/60">
         <div class="relative">
@@ -314,6 +354,26 @@
         </div>
       </div>
     </aside>
+
+    <!-- Always-Visible Mobile Bottom Navigation Bar (Android / Phone View) -->
+    <nav id="mobile-bottom-bar" aria-label="मोबाईल मेनू">
+      <button id="mob-btn-layers" type="button" class="mob-nav-btn">
+        <span style="font-size:14px;line-height:1;">🗂️</span>
+        <span>स्तर / शोध</span>
+      </button>
+      <button id="mob-btn-notes" type="button" class="mob-nav-btn">
+        <span style="font-size:14px;line-height:1;">📚</span>
+        <span>नोट्स तक्ते</span>
+      </button>
+      <button id="mob-btn-quiz" type="button" class="mob-nav-btn">
+        <span style="font-size:14px;line-height:1;">🏆</span>
+        <span>सराव (163)</span>
+      </button>
+      <button id="mob-btn-labels" type="button" class="mob-nav-btn mob-active">
+        <span style="font-size:14px;line-height:1;">🏷️</span>
+        <span id="mob-lbl-text">नावे: चालू</span>
+      </button>
+    </nav>
 
     <!-- Right Inspector Panel -->
     <section id="inspector-card" class="glass-panel fixed top-[68px] right-3 z-20 w-80 sm:w-96 max-h-[calc(100vh-88px)] rounded-xl flex flex-col overflow-hidden shadow-2xl hidden">
@@ -2417,18 +2477,54 @@
       btnLabels.textContent = appState.showLabels ? "नावे: चालू" : "नावे: बंद";
     });
 
-    // Sidebar Toggle
+    // Sidebar Toggle (Desktop & Mobile)
     const leftDrawer = document.getElementById("left-drawer");
+    const mobBtnLayers = document.getElementById("mob-btn-layers");
     let sidebarOpen = window.innerWidth > 768;
-    if (!sidebarOpen) leftDrawer.classList.add("-translate-x-[340px]");
-    document.getElementById("btn-toggle-sidebar").addEventListener("click", () => {
-      sidebarOpen = !sidebarOpen;
-      leftDrawer.classList.toggle("-translate-x-[340px]", !sidebarOpen);
-    });
+    function setSidebarOpen(open) {
+      sidebarOpen = open;
+      leftDrawer.classList.toggle("drawer-closed", !sidebarOpen);
+      if (mobBtnLayers) mobBtnLayers.classList.toggle("mob-active", sidebarOpen);
+    }
+    setSidebarOpen(sidebarOpen);
+    document.getElementById("btn-toggle-sidebar").addEventListener("click", () => setSidebarOpen(!sidebarOpen));
+    document.getElementById("btn-close-drawer-mobile").addEventListener("click", () => setSidebarOpen(false));
+    if (mobBtnLayers) {
+      mobBtnLayers.addEventListener("click", () => {
+        if (!sidebarOpen) {
+          document.getElementById("quiz-card").classList.add("hidden");
+          document.getElementById("notes-card").classList.add("hidden");
+        }
+        setSidebarOpen(!sidebarOpen);
+      });
+    }
+    const mobBtnNotes = document.getElementById("mob-btn-notes");
+    if (mobBtnNotes) {
+      mobBtnNotes.addEventListener("click", () => {
+        setSidebarOpen(false);
+        document.getElementById("btn-open-notes").click();
+      });
+    }
+    const mobBtnQuiz = document.getElementById("mob-btn-quiz");
+    if (mobBtnQuiz) {
+      mobBtnQuiz.addEventListener("click", () => {
+        setSidebarOpen(false);
+        document.getElementById("btn-open-quiz").click();
+      });
+    }
+    const mobBtnLabels = document.getElementById("mob-btn-labels");
+    if (mobBtnLabels) {
+      mobBtnLabels.addEventListener("click", () => {
+        document.getElementById("btn-toggle-labels").click();
+        const isOn = document.getElementById("btn-toggle-labels").textContent.includes("चालू");
+        mobBtnLabels.classList.toggle("mob-active", isOn);
+        const t = document.getElementById("mob-lbl-text");
+        if (t) t.textContent = isOn ? "नावे: चालू" : "नावे: बंद";
+      });
+    }
     canvas.addEventListener("pointerdown", () => {
       if (window.innerWidth <= 768 && sidebarOpen) {
-        sidebarOpen = false;
-        leftDrawer.classList.add("-translate-x-[340px]");
+        setSidebarOpen(false);
       }
     });
 
