@@ -1509,6 +1509,140 @@
       [15.815, 73.865]
     ];
 
+    // All Major National Highways (NH) & State Expressways / Corridors in Maharashtra (MPSC Complete)
+    const MAHARASHTRA_HIGHWAYS = [
+      {
+        id: "hw_nh53", color: 0xf97316, emissive: 0xc2410c, radius: 0.032, labelPos: 0.45,
+        label: "🛣️ NH-53 (जुना NH-6 • ~813 km #१)",
+        badge: "राष्ट्रीय महामार्ग (महाराष्ट्रातील सर्वात लांब)",
+        name: "NH-53 (जुना NH-6) — सूरत–कोलकाता कॉरिडॉर",
+        en: "nh53 nh 53 nh6 nh 6 longest highway maharashtra nawapur dhule jalgaon akola amravati nagpur bhandara deori",
+        meta: "महाराष्ट्रातील लांबी: ~813 किमी (#१ सर्वात लांब NH) | नवापूर ते देवरी",
+        note: "पूर्व–पश्चिम प्रमुख महामार्ग: नवापूर (नंदुरबार) → धुळे → जळगाव → खामगाव (बुलढाणा) → अकोला → अमरावती → नागपूर → भंडारा → साकोली → देवरी (गोंदिया–छत्तीसगड सीमा).",
+        coords: [[21.16, 73.79], [20.90, 74.77], [21.01, 75.56], [20.71, 76.57], [20.70, 77.01], [20.93, 77.75], [21.14, 79.09], [21.17, 79.65], [21.08, 80.00], [21.07, 80.37]]
+      },
+      {
+        id: "hw_nh48", color: 0x38bdf8, emissive: 0x0284c7, radius: 0.032, labelPos: 0.62,
+        label: "🛣️ NH-48 (सुवर्ण चतुष्कोण)",
+        badge: "राष्ट्रीय महामार्ग (सुवर्ण चतुष्कोण)",
+        name: "NH-48 (जुना NH-4 व NH-8) — दिल्ली–मुंबई–पुणे–बेंगळुरू",
+        en: "nh48 nh 48 nh4 nh8 golden quadrilateral mumbai pune satara karad kolhapur kagal",
+        meta: "तलासरी (पालघर) → मुंबई → पुणे → सातारा → कराड → कोल्हापूर → कागल",
+        note: "सुवर्ण चतुष्कोणाचा (Golden Quadrilateral) महाराष्ट्रातील प्रमुख भाग; बोर/खंडाळा व खंबाटकी घाट या महामार्गावर आहेत.",
+        coords: [[20.12, 72.92], [19.22, 72.97], [19.01, 73.11], [18.52, 73.86], [17.69, 74.01], [17.29, 74.18], [16.70, 74.24], [16.57, 74.31]]
+      },
+      {
+        id: "hw_mpew", color: 0x22d3ee, emissive: 0x0891b2, radius: 0.038, labelPos: 0.50,
+        label: "🛣️ मुंबई–पुणे द्रुतगती मार्ग (94.5 km)",
+        badge: "भारतातील पहिला 6-पदरी द्रुतगती मार्ग (2002)",
+        name: "यशवंतराव चव्हाण मुंबई–पुणे द्रुतगती मार्ग (MSRDC)",
+        en: "mumbai pune expressway yashwantrao chavan expressway kalamboli kiwale 94.5 km missing link",
+        meta: "लांबी: 94.5 किमी | कळंबोली (नवी मुंबई) ते किवळे (पुणे) | 2002",
+        note: "भारतातील पहिला 6-पदरी काँक्रीट द्रुतगती मार्ग (बोरघाट बोगदे व खोपोली–कुसगाव मिसिंग लिंक प्रकल्प).",
+        coords: [[19.03, 73.10], [18.88, 73.24], [18.78, 73.35], [18.75, 73.42], [18.71, 73.57], [18.68, 73.72]]
+      },
+      {
+        id: "hw_nh66", color: 0x34d399, emissive: 0x059669, radius: 0.030, labelPos: 0.52,
+        label: "🛣️ NH-66 (मुंबई–गोवा • 471 km)",
+        badge: "राष्ट्रीय महामार्ग (कोकण मुख्य मार्ग)",
+        name: "NH-66 (जुना NH-17) — मुंबई–गोवा महामार्ग",
+        en: "nh66 nh 66 nh17 mumbai goa highway panvel mahad khed chiplun ratnagiri kankavli sawantwadi",
+        meta: "महाराष्ट्रातील लांबी: ~471 किमी | पनवेल ते पात्रादेवी (गोवा सीमा)",
+        note: "कोकणचा कणा: पनवेल → पेण → महाड → कशेडी घाट → खेड → परशुराम घाट → चिपळूण → संगमेश्वर → हातखंबा (रत्नागिरी) → राजापूर → कणकवली → कुडाळ → सावंतवाडी.",
+        coords: [[18.99, 73.11], [18.74, 73.09], [18.08, 73.42], [17.72, 73.40], [17.53, 73.51], [17.18, 73.55], [16.99, 73.43], [16.65, 73.52], [16.27, 73.71], [16.01, 73.69], [15.90, 73.82], [15.79, 73.86]]
+      },
+      {
+        id: "hw_nh44", color: 0xa78bfa, emissive: 0x7c3aed, radius: 0.034, labelPos: 0.50,
+        label: "🛣️ NH-44 (भारतातील सर्वात लांब NH)",
+        badge: "राष्ट्रीय महामार्ग (उत्तर–दक्षिण कॉरिडॉर)",
+        name: "NH-44 (जुना NH-7) — श्रीनगर–नागपूर–कन्याकुमारी",
+        en: "nh44 nh 44 nh7 longest highway india nagpur hinganghat pandharkawada north south corridor",
+        meta: "नागपूर (देवलापार/रामटेक) → हिंगणघाट (वर्धा) → पांढरकवडा (यवतमाळ)",
+        note: "भारतातील सर्वात लांब राष्ट्रीय महामार्ग (3,745+ किमी); महाराष्ट्रात नागपूर, वर्धा व यवतमाळ (केळापूर/पांढरकवडा) जिल्ह्यांतून जातो.",
+        coords: [[21.58, 79.35], [21.38, 79.31], [21.14, 79.09], [20.92, 79.00], [20.55, 78.84], [20.02, 78.55], [19.81, 78.54]]
+      },
+      {
+        id: "hw_nh65", color: 0xfb923c, emissive: 0xea580c, radius: 0.028, labelPos: 0.50,
+        label: "🛣️ NH-65 (पुणे–सोलापूर–हैदराबाद)",
+        badge: "राष्ट्रीय महामार्ग (जुना NH-9)",
+        name: "NH-65 (जुना NH-9) — पुणे–सोलापूर–हैदराबाद महामार्ग",
+        en: "nh65 nh 65 nh9 pune solapur hyderabad indapur tembhurni mohol naldurg umarga",
+        meta: "पुणे → इंदापूर → टेंभुर्णी → मोहोळ → सोलापूर → नळदुर्ग → उमरगा",
+        note: "पश्चिम महाराष्ट्र व दक्षिण मराठवाड्याला हैदराबाद–मच्छलीपट्टणमशी जोडणारा प्रमुख राष्ट्रीय महामार्ग.",
+        coords: [[18.50, 73.93], [18.42, 74.58], [18.11, 75.03], [18.02, 75.20], [17.81, 75.64], [17.66, 75.91], [17.82, 76.29], [17.84, 76.62]]
+      },
+      {
+        id: "hw_nh52", color: 0xf43f5e, emissive: 0xe11d48, radius: 0.028, labelPos: 0.45,
+        label: "🛣️ NH-52 (धुळे–छ. संभाजीनगर–सोलापूर)",
+        badge: "राष्ट्रीय महामार्ग (जुना NH-211 / NH-3)",
+        name: "NH-52 — शिरपूर–धुळे–छ. संभाजीनगर–बीड–धाराशिव–सोलापूर",
+        en: "nh52 nh 52 nh211 dhule chalisgaon kannad ghat chhatrapati sambhajinagar beed dharashiv tuljapur solapur",
+        meta: "शिरपूर → धुळे → चाळीसगाव (कन्नड घाट) → छ. संभाजीनगर → बीड → धाराशिव → सोलापूर",
+        note: "खानदेश व मराठवाड्याचा मध्यवर्ती उत्तर–दक्षिण महामार्ग (लळिंग घाट व कन्नड/औट्रम घाट यावर आहेत).",
+        coords: [[21.35, 74.88], [20.90, 74.77], [20.46, 75.00], [20.26, 75.14], [19.88, 75.34], [19.30, 75.73], [18.99, 75.76], [18.18, 76.04], [18.01, 76.07], [17.66, 75.91], [17.34, 75.86]]
+      },
+      {
+        id: "hw_nh60", color: 0xe879f9, emissive: 0xc026d3, radius: 0.026, labelPos: 0.50,
+        label: "🛣️ NH-60 (पुणे–नाशिक–धुळे)",
+        badge: "राष्ट्रीय महामार्ग (जुना NH-50)",
+        name: "NH-60 (जुना NH-50) — पुणे–नाशिक–मालेगाव–धुळे",
+        en: "nh60 nh 60 nh50 pune nashik chakan narayangaon sangamner chandanpuri sinnar malegaon dhule",
+        meta: "पुणे → चाकण → नारायणगाव → संगमनेर (चंदनपुरी घाट) → सिन्नर → नाशिक → धुळे",
+        note: "पश्चिम महाराष्ट्राला उत्तर महाराष्ट्राशी जोडणारा प्रमुख औद्योगिक व कृषी महामार्ग.",
+        coords: [[18.56, 73.85], [18.76, 73.86], [19.12, 73.97], [19.57, 74.21], [19.85, 74.00], [20.00, 73.79], [20.55, 74.53], [20.90, 74.77]]
+      },
+      {
+        id: "hw_nh160", color: 0xfbbf24, emissive: 0xd97706, radius: 0.026, labelPos: 0.35,
+        label: "🛣️ NH-160 (मुंबई–नाशिक–शिर्डी–अहिल्यानगर)",
+        badge: "राष्ट्रीय महामार्ग (थळ/कसारा घाट)",
+        name: "NH-160 (जुना NH-3) — ठाणे–कसारा–नाशिक–शिर्डी–अहिल्यानगर–मिरज",
+        en: "nh160 nh 160 nh3 mumbai nashik kasara thal ghat igatpuri shirdi ahilyanagar daund phaltan miraj",
+        meta: "ठाणे → भिवंडी → कसारा (थळ घाट) → नाशिक → शिर्डी → अहिल्यानगर → दौंड → मिरज",
+        note: "मुंबई–नाशिक मार्ग (थळ/कसारा घाट) पुढे शिर्डी, अहिल्यानगर व सातारा मार्गे मिरज–कर्नाटकला जोडतो.",
+        coords: [[19.22, 72.98], [19.45, 73.33], [19.67, 73.48], [19.70, 73.56], [20.00, 73.79], [19.77, 74.48], [19.09, 74.75], [18.46, 74.58], [17.99, 74.43], [16.83, 74.65]]
+      },
+      {
+        id: "hw_nh166", color: 0x4ade80, emissive: 0x16a34a, radius: 0.026, labelPos: 0.50,
+        label: "🛣️ NH-166 (रत्नागिरी–कोल्हापूर–सोलापूर)",
+        badge: "राष्ट्रीय महामार्ग (आंबा घाट मार्ग)",
+        name: "NH-166 — रत्नागिरी–आंबा घाट–कोल्हापूर–सांगली–पंढरपूर–सोलापूर",
+        en: "nh166 nh 166 ratnagiri amba ghat kolhapur sangli miraj pandharpur solapur",
+        meta: "रत्नागिरी → पाली → आंबा घाट → कोल्हापूर → सांगली → पंढरपूर → सोलापूर",
+        note: "दक्षिण कोकणला पश्चिम महाराष्ट्राशी व पंढरपूर–सोलापूरशी जोडणारा प्रमुख पूर्व–पश्चिम महामार्ग.",
+        coords: [[16.99, 73.30], [17.00, 73.78], [16.70, 74.24], [16.85, 74.58], [17.05, 74.98], [17.68, 75.33], [17.66, 75.91]]
+      },
+      {
+        id: "hw_nh361", color: 0xfb7185, emissive: 0xe11d48, radius: 0.026, labelPos: 0.55,
+        label: "🛣️ NH-361 (तुळजापूर–लातूर–नांदेड–नागपूर)",
+        badge: "राष्ट्रीय महामार्ग (मराठवाडा–विदर्भ कॉरिडॉर)",
+        name: "NH-361 — तुळजापूर–लातूर–नांदेड–यवतमाळ–वर्धा–नागपूर",
+        en: "nh361 nh 361 tuljapur ausa latur nanded yavatmal wardha butibori nagpur",
+        meta: "तुळजापूर → औसा → लातूर → नांदेड → महागाव → यवतमाळ → वर्धा → नागपूर",
+        note: "रत्नागिरी–सोलापूर NH-166 चा विस्तार; मराठवाड्यातील लातूर–नांदेडला थेट विदर्भातील यवतमाळ–वर्धा–नागपूरशी जोडतो.",
+        coords: [[18.01, 76.07], [18.41, 76.56], [18.70, 76.94], [19.15, 77.32], [19.59, 77.75], [20.39, 78.13], [20.74, 78.60], [20.93, 79.00]]
+      },
+      {
+        id: "hw_nh61", color: 0x60a5fa, emissive: 0x2563eb, radius: 0.026, labelPos: 0.52,
+        label: "🛣️ NH-61 (कल्याण–माळशेज–परभणी–नांदेड)",
+        badge: "राष्ट्रीय महामार्ग (जुना NH-222)",
+        name: "NH-61 (जुना NH-222) — कल्याण–माळशेज घाट–अहिल्यानगर–परभणी–नांदेड",
+        en: "nh61 nh 61 nh222 kalyan malshej ghat ahilyanagar pathardi majalgaon parbhani nanded",
+        meta: "कल्याण/भिवंडी → मुरबाड → माळशेज घाट → अहिल्यानगर → पाथर्डी → माजलगाव → परभणी → नांदेड",
+        note: "मुंबई महानगर प्रदेशाला थेट मराठवाड्याशी जोडणारा प्रमुख राष्ट्रीय महामार्ग (माळशेज घाट यावर आहे).",
+        coords: [[19.24, 73.13], [19.25, 73.40], [19.36, 73.79], [19.18, 74.10], [19.09, 74.75], [19.17, 75.18], [19.15, 76.21], [19.26, 76.78], [19.15, 77.32], [19.22, 77.67]]
+      },
+      {
+        id: "hw_msh4", color: 0x2dd4bf, emissive: 0x0d9488, radius: 0.024, labelPos: 0.48,
+        label: "🛣️ रेवस–रेडी सागरी महामार्ग (MSH-4 • 498 km)",
+        badge: "प्रमुख राज्य महामार्ग (कोकण सागरी मार्ग)",
+        name: "रेवस–रेडी कोकण सागरी महामार्ग (MSH-4)",
+        en: "rewas redi coastal highway msh4 msh 4 konkan sagari mahamarg alibag murud dapoli guhagar ratnagiri malvan vengurla",
+        meta: "लांबी: ~498 किमी | रेवस (रायगड) ते रेडी (सिंधुदुर्ग)",
+        note: "कोकणच्या संपूर्ण किनारपट्टीवरील राज्य महामार्ग (MSH-4): रेवस–अलिबाग–मुरुड–श्रीवर्धन–दापोली–गुहागर–रत्नागिरी–विजयदुर्ग–मालवण–वेंगुर्ला–रेडी.",
+        coords: [[18.80, 72.94], [18.64, 72.87], [18.33, 72.96], [18.04, 73.02], [17.76, 73.12], [17.48, 73.19], [17.14, 73.27], [16.99, 73.30], [16.56, 73.34], [16.06, 73.47], [15.75, 73.66]]
+      }
+    ];
+
     // =========================================================================
     // 2. GEOGRAPHIC PROJECTION (EXACT LAT/LNG -> 3D WORLD COORDINATES)
     // =========================================================================
@@ -2097,6 +2231,24 @@
       interactiveMarkers.push({ mesh: sMesh, data: sData, type: "landmark" });
       const sMid = sCurve.getPoint(0.5);
       createFloatingLabel("🛣️ शक्तिपीठ महामार्ग (856.76 km • 13 जिल्हे)", "lbl-ghat", "ghats", new THREE.Vector3(sMid.x, 0.85, sMid.z), () => inspectLandmark(sData));
+
+      // Render all Major National Highways (NH) & State Highways (MSH-4 / Mumbai-Pune Expressway)
+      MAHARASHTRA_HIGHWAYS.forEach((hw) => {
+        const hPts = hw.coords.map(([lat, lng]) => {
+          const { x, z } = latLngToXZ(lat, lng);
+          return new THREE.Vector3(x, 0.60, z);
+        });
+        const hCurve = new THREE.CatmullRomCurve3(hPts);
+        const hGeo = new THREE.TubeGeometry(hCurve, 48, hw.radius, 6, false);
+        const hMat = new THREE.MeshStandardMaterial({ color: hw.color, emissive: hw.emissive, emissiveIntensity: 0.55 });
+        const hMesh = new THREE.Mesh(hGeo, hMat);
+        const hData = { badge: hw.badge, name: hw.name, meta: hw.meta, note: hw.note };
+        hMesh.userData = { type: "landmark", data: hData };
+        groups.ghats.add(hMesh);
+        interactiveMarkers.push({ mesh: hMesh, data: hData, type: "landmark" });
+        const hMid = hCurve.getPoint(hw.labelPos || 0.5);
+        createFloatingLabel(hw.label, "lbl-ghat", "ghats", new THREE.Vector3(hMid.x, 0.80, hMid.z), () => inspectLandmark(hData));
+      });
     }
 
     function buildLandmarks() {
@@ -2723,6 +2875,21 @@
         if (rvB) rvB.classList.add("active");
         inspectRiver(rv);
       }});
+    });
+    MAHARASHTRA_HIGHWAYS.forEach(hw => {
+      const midC = hw.coords[Math.floor(hw.coords.length / 2)];
+      searchIndex.push({
+        label: hw.label,
+        sub: hw.badge + " • " + hw.meta,
+        hay: (hw.label + " " + hw.name + " " + hw.meta + " " + hw.note + " " + (hw.en || "") + " " + mrToEn(hw.name + " " + hw.meta)).toLowerCase(),
+        action: () => {
+          appState.activeLayers.ghats = true; groups.ghats.visible = true;
+          const b = document.querySelector('[data-layer="ghats"]');
+          if (b) b.classList.add("active");
+          flyToLatLng(midC[0], midC[1], 16);
+          inspectLandmark({ badge: hw.badge, name: hw.name, meta: hw.meta, note: hw.note });
+        }
+      });
     });
     RANGES_DATA.forEach(rg => {
       searchIndex.push({ label: "⛰️ " + rg.name, sub: "डोंगररांग", hay: (rg.name + " " + rg.note).toLowerCase(), action: () => {
